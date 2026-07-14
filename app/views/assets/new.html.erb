@@ -1,0 +1,30 @@
+<h1>Upload JSON</h1>
+
+<%= form_tag items_path, method: :post, multipart: true do %>
+  <div>
+    <%= label_tag(:rack, "Rack:") %>
+    <%= text_field_tag :rack%>
+  </div>
+  <div>
+    <%= label_tag(:position, "Position:") %>
+    <%= text_field_tag :position%>
+  </div>
+  <div>
+    <%= label_tag(:slot, "Slot:") %>
+    <%= text_field_tag :slot%>
+  </div>
+  <div>
+    <%= label_tag(:notes, "Notes:") %>
+    <%= text_field_tag :notes%>
+  </div>
+  <div>
+    <%= label_tag(:file, "JSON Data:") %>
+    <%= file_field_tag :file%>
+  </div>
+
+  <div>
+    <%= submit_tag 'Upload' %>
+  </div>
+<% end %>
+
+<%= link_to "Cancel", items_path %>

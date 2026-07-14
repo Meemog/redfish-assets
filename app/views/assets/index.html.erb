@@ -1,0 +1,11 @@
+<h1>Assets</h1>
+
+<%= link_to "Upload JSON", new_item_path %>
+
+<div id="assets">
+  <% @assets.each do |asset| %>
+    <div>
+      <%= link_to asset.name, item_path(asset.id) %>
+    </div>
+  <% end %>
+</div>
