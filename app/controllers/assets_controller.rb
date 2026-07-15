@@ -11,16 +11,17 @@ class AssetsController < ApplicationController
   end
 
   def create
+    name = params[:name]
     rack = params[:rack]
     position = params[:position]
-    slot = params[:position]
-    notes = params[:position]
+    slot = params[:slot]
+    notes = params[:notes]
     uploaded_file = params[:file]
 
     data = JSON.parse(uploaded_file.read)
 
     asset = Asset.new
-    asset.text_id = data["Id"]
+    asset.name = name
     asset.rack = rack
     asset.position = position
     asset.slot = slot

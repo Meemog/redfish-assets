@@ -2,6 +2,10 @@
 
 <%= form_tag items_path, method: :post, multipart: true do %>
   <div>
+    <%= label_tag(:name, "Name:") %>
+    <%= text_field_tag :name %>
+  </div>
+  <div>
     <%= label_tag(:rack, "Rack:") %>
     <%= text_field_tag :rack%>
   </div>
