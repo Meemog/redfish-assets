@@ -1,11 +1,13 @@
-<h1>Assets</h1>
+<div class="max-w-4xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-4">Assets</h1>
 
-<%= link_to "New Asset", new_item_path %>
+  <%= link_to "New Asset", new_item_path, class: "text-blue-600 hover:underline mb-6 inline-block" %>
 
-<div id="assets">
-  <% @assets.each do |asset| %>
-    <div>
-      <%= link_to asset.name, item_path(asset.id) %>
-    </div>
-  <% end %>
+  <div id="assets" class="space-y-2">
+    <% @assets.each do |asset| %>
+      <div>
+        <%= link_to asset.name, item_path(asset.id), class: "text-gray-900 hover:text-blue-600" %>
+      </div>
+    <% end %>
+  </div>
 </div>

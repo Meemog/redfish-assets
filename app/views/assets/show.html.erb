@@ -1,10 +1,73 @@
-<h1><%= @asset.name %></h1>
-<h2><%= @asset.rack %></h2>
-<h2><%= @asset.position %></h2>
-<h2><%= @asset.slot %></h2>
-<h2><%= @asset.notes %></h2>
-<h2><%= @processor %></h2>
+<div class="max-w-4xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6"><%= @asset.name %></h1>
 
-<%= link_to "Back", items_path%>
-<%= link_to "Edit", edit_item_path(@asset) %>
-<%= button_to "Delete", item_path(@asset), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+  <h2 class="text-xl font-bold mb-6">Standard Info:</h2>
+  <table class="w-full text-left mb-6">
+    <tbody class="divide-y divide-gray-200">
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Rack</th>
+        <td class="py-3"><%= @asset.rack %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Position</th>
+        <td class="py-3"><%= @asset.position %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Slot</th>
+        <td class="py-3"><%= @asset.slot %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Notes</th>
+        <td class="py-3"><%= @asset.notes %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="text-xl font-bold mb-6">Additional Info:</h2>
+  <table class="w-full text-left mb-6">
+    <tbody class="divide-y divide-gray-200">
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Model:</th>
+        <td class="py-3"><%= @model %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Id:</th>
+        <td class="py-3"><%= @id %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Manufacturer:</th>
+        <td class="py-3"><%= @manufacturer %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Serial Number:</th>
+        <td class="py-3"><%= @serial_number %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Processor Model:</th>
+        <td class="py-3"><%= @processor_name %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Processor Count:</th>
+        <td class="py-3"><%= @processor_count %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Core Count:</th>
+        <td class="py-3"><%= @cores %></td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Memory:</th>
+        <td class="py-3"><%= @memory %>GiB</td>
+      </tr>
+      <tr>
+        <th class="py-3 pr-6 font-medium text-gray-600">Indicator LED:</th>
+        <td class="py-3"><%= @led %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="flex gap-4">
+    <%= link_to "Back", items_path, class: "text-blue-600 hover:underline" %>
+    <%= link_to "Edit", edit_item_path(@asset), class: "text-blue-600 hover:underline" %>
+    <%= button_to "Delete", item_path(@asset), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:underline" %>
+  </div>
+</div>

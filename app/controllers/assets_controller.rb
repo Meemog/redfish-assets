@@ -6,7 +6,18 @@ class AssetsController < ApplicationController
 
   def show
     data = JSON.parse(@asset.json_data)
-    @processor = data["ProcessorSummary"]["CoreCount"]
+
+    processor_summary = data["ProcessorSummary"]
+    @cores = processor_summary["CoreCount"]
+    @processor_name = processor_summary["Model"]
+    @processor_count = processor_summary["Count"]
+
+    @memory = data["MemorySummary"]["TotalSystemMemoryGiB"]
+    @model = data["Model"]
+    @serial_number = data["SerialNumber"]
+    @manufacturer = data["Manufacturer"]
+    @id = data["Id"]
+    @led = data["IndicatorLED"]
   end
 
   def new
