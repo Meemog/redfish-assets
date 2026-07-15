@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_15_080913) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_15_112546) do
   create_table "assets", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.binary "json_data"
@@ -21,4 +21,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_15_080913) do
     t.string "slot"
     t.datetime "updated_at", null: false
   end
+
+  create_table "imports", force: :cascade do |t|
+    t.integer "asset_id", null: false
+    t.datetime "created_at", null: false
+    t.text "json_data"
+    t.datetime "updated_at", null: false
+    t.index ["asset_id"], name: "index_imports_on_asset_id"
+  end
+
+  add_foreign_key "imports", "assets"
 end

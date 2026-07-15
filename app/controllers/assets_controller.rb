@@ -5,13 +5,17 @@ class AssetsController < ApplicationController
   end
 
   def show
-    data = JSON.parse(@asset.json_data)
+    import = Import.where(asset_id: @asset.id).order("created_at ASC").last
+    data = JSON.parse(import.json_data)
+
+    puts import.created_at
 
     processor_summary = data["ProcessorSummary"]
     @cores = processor_summary["CoreCount"]
     @processor_name = processor_summary["Model"]
     @processor_count = processor_summary["Count"]
 
+    @import_time = import.created_at.to_s
     @memory = data["MemorySummary"]["TotalSystemMemoryGiB"]
     @model = data["Model"]
     @serial_number = data["SerialNumber"]
@@ -27,7 +31,7 @@ class AssetsController < ApplicationController
     uploaded_file = params[:file]
 
     asset = Asset.new(asset_params.except(:file))
-    asset.json_data = uploaded_file.read
+    asset.imports.create(json_data: uploaded_file.read)
     if asset.save
       redirect_to item_path(asset)
     else
@@ -40,7 +44,9 @@ class AssetsController < ApplicationController
 
   def update
     @asset.assign_attributes(asset_params.except(:file))
-    @asset.json_data = asset_params[:file].read
+    if asset_params[:file]
+      @asset.imports.create(json_data: asset_params[:file].read)
+    end
     if @asset.save
       redirect_to item_path(@asset)
     else
