@@ -1,0 +1,34 @@
+<h1>Upload JSON</h1>
+
+<%= form_tag item_path(@asset), method: :patch, multipart: true do %>
+  <div>
+    <%= label_tag(:name, "Name:") %>
+    <%= text_field_tag :name, @asset.name %>
+  </div>
+  <div>
+    <%= label_tag(:rack, "Rack:") %>
+    <%= text_field_tag :rack, @asset.rack %>
+  </div>
+  <div>
+    <%= label_tag(:position, "Position:") %>
+    <%= text_field_tag :position, @asset.position %>
+  </div>
+  <div>
+    <%= label_tag(:slot, "Slot:") %>
+    <%= text_field_tag :slot, @asset.slot %>
+  </div>
+  <div>
+    <%= label_tag(:notes, "Notes:") %>
+    <%= text_field_tag :notes, @asset.notes %>
+  </div>
+  <div>
+    <%= label_tag(:file, "New JSON:") %>
+    <%= file_field_tag :file%>
+  </div>
+
+  <div>
+    <%= submit_tag 'Update' %>
+  </div>
+<% end %>
+
+<%= link_to "Cancel", items_path %>

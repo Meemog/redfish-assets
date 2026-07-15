@@ -1,32 +1,60 @@
 class AssetsController < ApplicationController
+  before_action :set_asset, only: %i[show update edit destroy]
   def index
     @assets = Asset.all
   end
 
   def show
-    @asset = Asset.find(params[:id])
+    data = JSON.parse(@asset.json_data)
+    @processor = data["ProcessorSummary"]["CoreCount"]
   end
 
   def new
   end
 
   def create
-    name = params[:name]
-    rack = params[:rack]
-    position = params[:position]
-    slot = params[:slot]
-    notes = params[:notes]
     uploaded_file = params[:file]
 
-    data = JSON.parse(uploaded_file.read)
-
-    asset = Asset.new
-    asset.name = name
-    asset.rack = rack
-    asset.position = position
-    asset.slot = slot
-    asset.notes = notes
-    asset.json_data = uploaded_file
-    asset.save
+    asset = Asset.new(asset_params.except(:file))
+    asset.json_data = uploaded_file.read
+    if asset.save
+      redirect_to item_path(asset)
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
+
+  def edit
+  end
+
+  def update
+    @asset.assign_attributes(asset_params.except(:file))
+    @asset.json_data = asset_params[:file].read
+    if @asset.save
+      redirect_to item_path(@asset)
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @asset.destroy
+    redirect_to items_path
+  end
+
+  private
+    def set_asset
+      @asset = Asset.find(params[:id])
+    end
+
+    def asset_params
+      params.permit(
+        :name,
+        :rack,
+        :position,
+        :slot,
+        :notes,
+        :file
+      )
+    end
 end

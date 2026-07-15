@@ -1,5 +1,10 @@
 <h1><%= @asset.name %></h1>
-<h2><%= @asset.text_id %></h2>
+<h2><%= @asset.rack %></h2>
+<h2><%= @asset.position %></h2>
+<h2><%= @asset.slot %></h2>
+<h2><%= @asset.notes %></h2>
+<h2><%= @processor %></h2>
 
 <%= link_to "Back", items_path%>
-
+<%= link_to "Edit", edit_item_path(@asset) %>
+<%= button_to "Delete", item_path(@asset), method: :delete, data: { turbo_confirm: "Are you sure?" } %>
