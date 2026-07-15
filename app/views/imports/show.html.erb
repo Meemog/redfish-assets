@@ -23,47 +23,58 @@
     </tbody>
   </table>
 
-  <h2 class="text-xl font-bold mb-6">Additional Info (date imported: <%= @import_time %>):</h2>
+  <h2 class="text-xl font-bold mb-6">Additional Info (date imported: <%= @data[:import_time] %>):</h2>
   <table class="w-full text-left mb-6">
     <tbody class="divide-y divide-gray-200">
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Model:</th>
-        <td class="py-3"><%= @model %></td>
+        <td class="py-3"><%= @data[:model] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Id:</th>
-        <td class="py-3"><%= @id %></td>
+        <td class="py-3"><%= @data[:id] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Manufacturer:</th>
-        <td class="py-3"><%= @manufacturer %></td>
+        <td class="py-3"><%= @data[:manufacturer] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Serial Number:</th>
-        <td class="py-3"><%= @serial_number %></td>
+        <td class="py-3"><%= @data[:serial_number] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Processor Model:</th>
-        <td class="py-3"><%= @processor_name %></td>
+        <td class="py-3"><%= @data[:processor_name] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Processor Count:</th>
-        <td class="py-3"><%= @processor_count %></td>
+        <td class="py-3"><%= @data[:processor_count] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Core Count:</th>
-        <td class="py-3"><%= @cores %></td>
+        <td class="py-3"><%= @data[:cores] %></td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Memory:</th>
-        <td class="py-3"><%= @memory %>GiB</td>
+        <td class="py-3"><%= @data[:memory] %>GiB</td>
       </tr>
       <tr>
         <th class="py-3 pr-6 font-medium text-gray-600">Indicator LED:</th>
-        <td class="py-3"><%= @led %></td>
+        <td class="py-3"><%= @data[:led] %></td>
       </tr>
     </tbody>
   </table>
+  <div class="flex justify-between items-center my-8">
+    <%= link_to item_import_path(@asset, @index),
+        class: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700" do %>
+      ← Back
+    <% end %>
+
+    <%= link_to item_import_path(@asset, @index + 2),
+        class: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700" do %>
+      Next →
+    <% end %>
+  </div>
 
   <div class="flex gap-4">
     <%= link_to "Back", items_path, class: "text-blue-600 hover:underline" %>

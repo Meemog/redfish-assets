@@ -6,7 +6,7 @@
   <div id="assets" class="space-y-2">
     <% @assets.each do |asset| %>
       <div>
-        <%= link_to asset.name, item_path(asset.id), class: "text-gray-900 hover:text-blue-600" %>
+        <%= link_to asset.name, item_import_path(asset, 1), class: "text-gray-900 hover:text-blue-600" %>
       </div>
     <% end %>
   </div>

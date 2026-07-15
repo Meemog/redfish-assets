@@ -12,5 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root "products#index"
-  resources :items, controller: "assets"
+  resources :items, controller: "assets" do
+    resources :imports, only: [ :show ]
+  end
 end
