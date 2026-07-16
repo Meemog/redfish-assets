@@ -2,6 +2,7 @@ class AssetsController < ApplicationController
   before_action :set_asset, only: %i[show update edit destroy]
   def index
     @data = {
+      "id" => { icon: "-", order: "asc" },
       "name" => { icon: "-", order: "asc" },
       "created_at" => { icon: "-", order: "asc" },
       "rack" => { icon: "-", order: "asc" },
@@ -9,7 +10,7 @@ class AssetsController < ApplicationController
       "slot" => { icon: "-", order: "asc" }
     }
 
-    if %w[name created_at rack position slot].include? sort_params[:sort]
+    if %w[id name created_at rack position slot].include? sort_params[:sort]
       sort_by = sort_params[:sort]
       if sort_params[:order] == "asc"
         direction = "ASC"
@@ -42,13 +43,9 @@ class AssetsController < ApplicationController
 
     asset = Asset.new(asset_params.except(:file))
 
-    if uploaded_file
-      asset.imports.build(json_data: uploaded_file.read)
-      if asset.save
+    if uploaded_file and asset.save
+        asset.imports.create(json_data: uploaded_file.read)
         redirect_to item_import_path(asset, 1)
-      else
-        render :new, status: :unprocessable_entity
-      end
     else
       render :new, status: :unprocessable_entity
     end
@@ -83,6 +80,7 @@ class AssetsController < ApplicationController
 
     def asset_params
       params.permit(
+        :id,
         :name,
         :rack,
         :position,

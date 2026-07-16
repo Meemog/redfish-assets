@@ -16,6 +16,7 @@ class Import < ApplicationRecord
       manufacturer: data["Manufacturer"],
       id: data["Id"],
       led: data["IndicatorLED"],
+      description: data["Description"],
       import_time: created_at.to_s
     }
   end
