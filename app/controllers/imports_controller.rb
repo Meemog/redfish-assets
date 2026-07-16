@@ -13,5 +13,6 @@ class ImportsController < ApplicationController
 
     import = Import.where(asset_id: @asset.id).newest_first.offset(@index).first
     @data = import.format
+    @raw = import.json_data
   end
 end

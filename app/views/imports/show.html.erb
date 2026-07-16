@@ -1,4 +1,4 @@
-<div class="max-w-4xl mx-auto p-6">
+<div class="max-w-3xl mx-auto p-6">
   <h1 class="text-3xl font-bold mb-6"><%= @asset.name %></h1>
 
   <h2 class="text-xl font-bold mb-6">Standard Info:</h2>
@@ -64,6 +64,10 @@
       </tr>
     </tbody>
   </table>
+  <h2 class="text-xl font-bold mb-6">Raw JSON<h2>
+  <div class="w-full bg-gray-50 max-h-80 overflow-y-auto overflow-x-hidden">
+    <pre class="text-wrap"><%= @raw %></pre>
+  </div>
   <div class="flex justify-between items-center my-8">
     <%= link_to item_import_path(@asset, @index),
         class: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700" do %>

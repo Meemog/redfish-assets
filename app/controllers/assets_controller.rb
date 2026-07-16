@@ -1,7 +1,33 @@
 class AssetsController < ApplicationController
   before_action :set_asset, only: %i[show update edit destroy]
   def index
-    @assets = Asset.all
+    @data = {
+      "name" => { icon: "-", order: "asc" },
+      "created_at" => { icon: "-", order: "asc" },
+      "rack" => { icon: "-", order: "asc" },
+      "position" => { icon: "-", order: "asc" },
+      "slot" => { icon: "-", order: "asc" }
+    }
+
+    if %w[name created_at rack position slot].include? sort_params[:sort]
+      sort_by = sort_params[:sort]
+      if sort_params[:order] == "asc"
+        direction = "ASC"
+        @data[sort_by] = { icon: "↓", order: "desc" }
+      else
+        direction = "DESC"
+        @data[sort_by] = { icon: "↑", order: "asc" }
+      end
+    end
+
+    puts @data
+
+
+    if sort_by
+      @assets = Asset.order("#{sort_params[:sort]} #{direction}")
+    else
+      @assets = Asset.all
+    end
   end
 
   def show
@@ -63,6 +89,13 @@ class AssetsController < ApplicationController
         :slot,
         :notes,
         :file
+      )
+    end
+
+    def sort_params
+      params.permit(
+        :sort,
+        :order
       )
     end
 end
