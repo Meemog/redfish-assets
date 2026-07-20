@@ -1,0 +1,35 @@
+<div class="max-w-3xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-4 text-center"><%= @rack.name %></h1>
+    <div class="flex gap-4 mb-6">
+        <%= link_to "Back", server_racks_path, class: "text-blue-600 hover:underline" %>
+        <%= link_to "Edit", edit_server_rack_path, class: "text-blue-600 hover:underline" %>
+        <%= button_to "Delete", server_rack_path(@rack), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:underline" %>
+    </div>
+
+    <h2 class="text-2xl mb-3 text-center">Description</h2>
+    <p class="text-center"><%= @rack.description %></p>
+
+    <h2 class="text-2xl my-3 text-center">Assets in this rack:</h2>
+    <div class="rounded-xl border border-gray-200 overflow-hidden bg-white">
+        <div class="grid grid-cols-3 bg-gray-50 border-b border-gray-200 px-4 py-3 text-sm font-semibold text-gray-700">
+            <div>
+                <p class="text-center">Id</p>
+            </div>
+            <div class="col-span-2">
+                <p class="text-center">Name</p>
+            </div>
+        </div>
+        <div class="divide-y divide-gray-100">
+            <% @rack.assets.each do |asset| %>
+                <div class="grid grid-cols-3 items-center px-4 py-3">
+                    <div>
+                        <p class="text-center"><%= asset.id %></p>
+                    </div>
+                    <div class="col-span-2">
+                        <p class="text-center"><%= asset.name %></p>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</div>

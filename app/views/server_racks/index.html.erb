@@ -1,0 +1,61 @@
+<div class="max-w-7xl mx-auto px-6 py-8">
+  <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">
+    Racks
+  </h1>
+
+  <div class="rounded-xl border border-gray-200 overflow-hidden bg-white">
+
+    <div class="grid grid-cols-6 bg-gray-50 border-b border-gray-200 px-4 py-3 text-sm font-semibold text-gray-700">
+      <div class="grid grid-cols-2">
+        <span>ID</span>
+        <%= link_to @data["id"][:icon], server_racks_path(sort: "id", order: @data["id"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
+      </div>
+
+      <div class="grid grid-cols-2 col-span-2">
+        <span>Name</span>
+        <%= link_to @data["name"][:icon], server_racks_path(sort: "name", order: @data["name"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
+      </div>
+        <div class="grid grid-cols-2 col-span-2">
+            <span>Date Created</span>
+            <%= link_to @data["created_at"][:icon], server_racks_path(sort: "created_at", order: @data["created_at"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
+        </div>
+    </div>
+
+
+    <div class="divide-y divide-gray-100">
+      <% @racks.each do |rack| %>
+        <div class="grid grid-cols-6 items-center px-4 py-3 hover:bg-blue-50">
+
+          <%= link_to server_rack_path(rack),
+              class: "col-span-5 grid grid-cols-5 items-center gap-2" do %>
+
+            <p class="font-mono text-gray-600">
+              <%= rack.id %>
+            </p>
+
+            <p class="col-span-2 font-medium text-gray-900">
+              <%= rack.name %>
+            </p>
+
+            <p class="col-span-2 text-gray-500 text-sm">
+              <%= rack.created_at.strftime("%d %b %Y") %>
+            </p>
+
+          <% end %>
+
+          <%= button_to "Delete",
+              server_rack_path(rack),
+              method: :delete,
+              data: { turbo_confirm: "Are you sure?" },
+              class: "rounded-md border border-red-200 px-3 py-1 text-sm text-red-600 hover:bg-red-50 hover:border-red-400 cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "+ New Rack",
+        new_server_rack_path,
+        class: "inline-flex items-center rounded-md border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-600 hover:text-white" %>
+  </div>
+</div>

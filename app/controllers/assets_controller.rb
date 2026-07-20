@@ -21,9 +21,6 @@ class AssetsController < ApplicationController
       end
     end
 
-    puts @data
-
-
     if sort_by
       @assets = Asset.order("#{sort_params[:sort]} #{direction}")
     else
@@ -36,12 +33,15 @@ class AssetsController < ApplicationController
   end
 
   def new
+    @racks = ServerRack.all
   end
 
   def create
     uploaded_file = params[:file]
 
-    asset = Asset.new(asset_params.except(:file))
+    rack = ServerRack.find(params[:server_rack])
+
+    asset = rack.assets.create(asset_params.except(:file))
 
     if uploaded_file and asset.save
         asset.imports.create(json_data: uploaded_file.read)

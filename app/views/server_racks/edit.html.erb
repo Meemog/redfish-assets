@@ -1,0 +1,21 @@
+<div class="max-w-4xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-6">Edit Rack</h1>
+
+  <%= form_tag server_rack_path(@rack), method: :patch, multipart: true, class: "space-y-4" do %>
+    <div class="flex items-center">
+      <%= label_tag(:name, "Name:", class: "w-32 font-medium text-gray-600") %>
+      <%= text_field_tag :name, @rack.name, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
+    </div>
+
+    <div class="flex items-center">
+      <%= label_tag(:description, "Description:", class: "w-32 font-medium text-gray-600") %>
+      <%= text_field_tag :description, @rack.description, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
+    </div>
+
+    <div class="pt-2">
+      <%= submit_tag "Submit", class: "text-blue-600 hover:underline cursor-pointer" %>
+    </div>
+  <% end %>
+
+  <%= link_to "Cancel", server_racks_path, class: "text-blue-600 hover:underline inline-block mt-4" %>
+</div>

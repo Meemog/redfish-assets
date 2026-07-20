@@ -10,15 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_15_133410) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_20_104939) do
   create_table "assets", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
     t.string "notes"
     t.string "position"
-    t.string "rack"
+    t.integer "server_rack_id", null: false
     t.string "slot"
     t.datetime "updated_at", null: false
+    t.index ["server_rack_id"], name: "index_assets_on_server_rack_id"
   end
 
   create_table "imports", force: :cascade do |t|
@@ -29,5 +30,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_15_133410) do
     t.index ["asset_id"], name: "index_imports_on_asset_id"
   end
 
+  create_table "server_racks", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "description"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
+  add_foreign_key "assets", "server_racks"
   add_foreign_key "imports", "assets"
 end
