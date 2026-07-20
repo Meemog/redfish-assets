@@ -9,7 +9,7 @@
 
     <div class="flex items-center">
       <%= label_tag(:rack, "Rack:", class: "w-32 font-medium text-gray-600") %>
-      <%= text_field_tag :rack, @asset.rack, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
+      <%= select_tag :server_rack, options_from_collection_for_select(@racks, "id", "name", @asset.server_rack.id), class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
     </div>
 
     <div class="flex items-center">

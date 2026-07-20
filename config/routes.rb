@@ -11,7 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  root "items#index"
+  root "welcome#index"
 
   resources :server_racks
 

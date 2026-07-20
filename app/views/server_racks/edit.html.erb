@@ -12,6 +12,11 @@
       <%= text_field_tag :description, @rack.description, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
     </div>
 
+    <div class="flex items-center">
+      <%= label_tag(:size, "Size:", class: "w-32 font-medium text-gray-600") %>
+      <%= text_field_tag :size, @rack.size, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
+    </div>
+
     <div class="pt-2">
       <%= submit_tag "Submit", class: "text-blue-600 hover:underline cursor-pointer" %>
     </div>

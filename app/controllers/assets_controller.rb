@@ -5,12 +5,12 @@ class AssetsController < ApplicationController
       "id" => { icon: "-", order: "asc" },
       "name" => { icon: "-", order: "asc" },
       "created_at" => { icon: "-", order: "asc" },
-      "rack" => { icon: "-", order: "asc" },
+      "server_rack_id" => { icon: "-", order: "asc" },
       "position" => { icon: "-", order: "asc" },
       "slot" => { icon: "-", order: "asc" }
     }
 
-    if %w[id name created_at rack position slot].include? sort_params[:sort]
+    if %w[id name created_at server_rack_id position slot].include? sort_params[:sort]
       sort_by = sort_params[:sort]
       if sort_params[:order] == "asc"
         direction = "ASC"
@@ -52,17 +52,22 @@ class AssetsController < ApplicationController
   end
 
   def edit
+    @racks = ServerRack.all
   end
 
   def update
     @asset.assign_attributes(asset_params.except(:file))
+
+    rack = ServerRack.find(params[:server_rack])
+
+    @asset.server_rack = rack
+
     if asset_params[:file]
       @asset.imports.create(json_data: asset_params[:file].read)
-      if @asset.save
-        redirect_to item_import_path(@asset, 1)
-      else
-        render :edit, status: :unprocessable_entity
-      end
+    end
+
+    if @asset.save
+      redirect_to item_import_path(@asset, 1)
     else
       render :edit, status: :unprocessable_entity
     end

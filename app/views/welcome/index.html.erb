@@ -1,0 +1,21 @@
+<div class="max-w-3xl mx-auto px-6 py-12">
+  <div class="text-center">
+    <h1 class="text-4xl font-bold text-gray-900">
+      Server Asset Manager
+    </h1>
+
+    <p class="mt-2 text-gray-600">
+      Manage assets and server racks.
+    </p>
+
+    <div class="mt-8 flex justify-center gap-4">
+      <%= link_to "Assets",
+          items_path,
+          class: "rounded-lg bg-blue-600 px-5 py-2.5 text-white font-medium shadow-sm hover:bg-blue-700 transition" %>
+
+      <%= link_to "Racks",
+          server_racks_path,
+          class: "rounded-lg bg-blue-600 px-5 py-2.5 text-white font-medium shadow-sm hover:bg-blue-700 transition" %>
+    </div>
+  </div>
+</div>

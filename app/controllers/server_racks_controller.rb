@@ -4,10 +4,11 @@ class ServerRacksController < ApplicationController
     @data = {
       "id" => { icon: "-", order: "asc" },
       "name" => { icon: "-", order: "asc" },
-      "created_at" => { icon: "-", order: "asc" }
+      "created_at" => { icon: "-", order: "asc" },
+      "size" => { icon: "-", order: "asc" }
     }
 
-    if %w[id name created_at].include? sort_params[:sort]
+    if %w[id name created_at size].include? sort_params[:sort]
       sort_by = sort_params[:sort]
       if sort_params[:order] == "asc"
         direction = "ASC"
@@ -74,7 +75,8 @@ class ServerRacksController < ApplicationController
     def rack_params
       params.permit(
         :name,
-        :description
+        :description,
+        :size
       )
     end
 end
