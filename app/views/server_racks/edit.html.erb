@@ -1,26 +1,28 @@
-<div class="max-w-4xl mx-auto p-6">
-  <h1 class="text-3xl font-bold mb-6">Edit Rack</h1>
+<div class="max-w-2xl mx-auto p-6">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
+    <h1 class="text-2xl font-semibold text-gray-900 mb-6">Edit Rack</h1>
 
-  <%= form_tag server_rack_path(@rack), method: :patch, multipart: true, class: "space-y-4" do %>
-    <div class="flex items-center">
-      <%= label_tag(:name, "Name:", class: "w-32 font-medium text-gray-600") %>
-      <%= text_field_tag :name, @rack.name, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
-    </div>
+    <%= form_tag server_rack_path(@rack), method: :patch, multipart: true, class: "space-y-6" do %>
+      <div>
+        <%= label_tag :name, "Name", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= text_field_tag :name, @rack.name, class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
 
-    <div class="flex items-center">
-      <%= label_tag(:description, "Description:", class: "w-32 font-medium text-gray-600") %>
-      <%= text_field_tag :description, @rack.description, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
-    </div>
+      <div>
+        <%= label_tag :description, "Description", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= text_field_tag :description, @rack.description, class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
 
-    <div class="flex items-center">
-      <%= label_tag(:size, "Size:", class: "w-32 font-medium text-gray-600") %>
-      <%= text_field_tag :size, @rack.size, class: "border border-gray-300 rounded px-3 py-2 flex-1" %>
-    </div>
+      <div>
+        <%= label_tag :size, "Size", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= text_field_tag :size, @rack.size, class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
 
-    <div class="pt-2">
-      <%= submit_tag "Submit", class: "text-blue-600 hover:underline cursor-pointer" %>
-    </div>
-  <% end %>
+      <div class="flex items-center gap-4 pt-2">
+        <%= submit_tag "Save Changes", class: "rounded-md bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700 cursor-pointer" %>
 
-  <%= link_to "Cancel", server_racks_path, class: "text-blue-600 hover:underline inline-block mt-4" %>
+        <%= link_to "Cancel", server_rack_path(@rack), class: "text-sm text-gray-600 hover:text-gray-900" %>
+      </div>
+    <% end %>
+  </div>
 </div>
