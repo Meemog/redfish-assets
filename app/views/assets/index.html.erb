@@ -1,47 +1,88 @@
-<div class="max-w-8xl mx-auto p-6">
-  <h1 class="text-3xl font-bold mb-8 text-center">Assets</h1>
+<div class="max-w-7xl mx-auto px-6 py-8">
+  <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">
+    Assets
+  </h1>
 
-  <div id="assets" class="space-y-2">
-    <div class="grid grid-cols-12">
+  <div class="rounded-xl border border-gray-200 overflow-hidden bg-white">
+
+    <div class="grid grid-cols-12 bg-gray-50 border-b border-gray-200 px-4 py-3 text-sm font-semibold text-gray-700">
       <div class="grid grid-cols-2">
-        <p class="font-bold">ID</p>
-        <%= link_to @data["id"][:icon], items_path(sort: "id", order: @data["id"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>ID</span>
+        <%= link_to @data["id"][:icon], items_path(sort: "id", order: @data["id"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
+
       <div class="grid grid-cols-2 col-span-2">
-        <p class="font-bold">Name</p>
-        <%= link_to @data["name"][:icon], items_path(sort: "name", order: @data["name"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>Name</span>
+        <%= link_to @data["name"][:icon], items_path(sort: "name", order: @data["name"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
+
       <div class="grid grid-cols-2 col-span-2">
-        <p class="font-bold">Date Created</p>
-        <%= link_to @data["created_at"][:icon], items_path(sort: "created_at", order: @data["created_at"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>Date Created</span>
+        <%= link_to @data["created_at"][:icon], items_path(sort: "created_at", order: @data["created_at"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
+
       <div class="grid grid-cols-2 col-span-2">
-        <p class="font-bold">Rack</p>
-        <%= link_to @data["rack"][:icon], items_path(sort: "rack", order: @data["rack"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>Rack</span>
+        <%= link_to @data["rack"][:icon], items_path(sort: "rack", order: @data["rack"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
+
       <div class="grid grid-cols-2 col-span-2">
-        <p class="font-bold">Position</p>
-        <%= link_to @data["position"][:icon], items_path(sort: "position", order: @data["position"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>Position</span>
+        <%= link_to @data["position"][:icon], items_path(sort: "position", order: @data["position"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
+
       <div class="grid grid-cols-2 col-span-2">
-        <p class="font-bold">Slot</p>
-        <%= link_to @data["slot"][:icon], items_path(sort: "slot", order: @data["slot"][:order]), class: "text-blue-600 hover:underline text-center" %>
+        <span>Slot</span>
+        <%= link_to @data["slot"][:icon], items_path(sort: "slot", order: @data["slot"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
       </div>
     </div>
-    <% @assets.each do |asset| %>
-      <div class="grid grid-cols-12">
-        <%= link_to item_import_path(asset, 1), class: "col-span-11 grid grid-cols-11 border border-white rounded p-1 my-2 hover:border-blue-600" do %>
-          <p><%= asset.id %></p>
-          <p class="col-span-2"><%= asset.name %></p>
-          <p class="col-span-2"><%= asset.created_at %></p>
-          <p class="col-span-2"><%= asset.rack %></p>
-          <p class="col-span-2"><%= asset.position %></p>
-          <p class="col-span-2"><%= asset.slot %></p>
-        <% end %>
-        <%= button_to "Delete", item_path(asset), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "p-1 my-2 rounded border border-white text-red-600 hover:border-red-600 hover:cursor-pointer" %>
-      </div>
-    <% end %>
+
+    <div class="divide-y divide-gray-100">
+      <% @assets.each do |asset| %>
+        <div class="grid grid-cols-12 items-center px-4 py-3 hover:bg-blue-50">
+
+          <%= link_to item_import_path(asset, 1),
+              class: "col-span-11 grid grid-cols-11 items-center gap-2" do %>
+
+            <p class="font-mono text-gray-600">
+              <%= asset.id %>
+            </p>
+
+            <p class="col-span-2 font-medium text-gray-900">
+              <%= asset.name %>
+            </p>
+
+            <p class="col-span-2 text-gray-500 text-sm">
+              <%= asset.created_at.strftime("%d %b %Y") %>
+            </p>
+
+            <p class="col-span-2 text-gray-700">
+              <%= asset.rack %>
+            </p>
+
+            <p class="col-span-2 text-gray-700">
+              <%= asset.position %>
+            </p>
+
+            <p class="col-span-2 text-gray-700">
+              <%= asset.slot %>
+            </p>
+
+          <% end %>
+
+          <%= button_to "Delete",
+              item_path(asset),
+              method: :delete,
+              data: { turbo_confirm: "Are you sure?" },
+              class: "justify-self-end rounded-md border border-red-200 px-3 py-1 text-sm text-red-600 hover:bg-red-50 hover:border-red-400 cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
   </div>
 
-  <%= link_to "+ New Asset", new_item_path, class: "text-blue-600 hover:underline mt-6 inline-block" %>
+  <div class="mt-6">
+    <%= link_to "+ New Asset",
+        new_item_path,
+        class: "inline-flex items-center rounded-md border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-600 hover:text-white transition" %>
+  </div>
 </div>
