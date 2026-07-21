@@ -18,4 +18,9 @@ Rails.application.routes.draw do
   resources :items, controller: "assets" do
     resources :imports, only: [ :show ]
   end
+
+  namespace :api do
+    resources :assets
+    resources :server_racks
+  end
 end

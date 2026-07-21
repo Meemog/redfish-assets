@@ -1,72 +1,185 @@
-<div class="max-w-3xl mx-auto p-6">
-  <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
-    <div class="flex items-start justify-between mb-6">
-      <div>
-        <h1 class="text-2xl font-semibold text-gray-900"><%= @rack.name %></h1>
-        <p class="mt-1 text-sm text-gray-500">Rack Details</p>
-      </div>
+<div class="max-w-5xl mx-auto px-6 py-10">
 
-      <div class="flex items-center gap-2">
-        <%= link_to "Back", server_racks_path,
-            class: "rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50" %>
 
-        <%= link_to "Edit", edit_server_rack_path,
-            class: "rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700" %>
-
-        <%= button_to "Delete",
-            server_rack_path(@rack),
-            method: :delete,
-            data: { turbo_confirm: "Are you sure?" },
-            class: "rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700" %>
-      </div>
-    </div>
-
-    <div class="mb-8">
-      <h2 class="text-sm font-medium text-gray-700 mb-2">Description</h2>
-      <p class="text-gray-900">
-        <%= @rack.description.presence || "No description provided." %>
-      </p>
-    </div>
-
-    <div class="mb-8">
-      <h2 class="text-sm font-medium text-gray-700 mb-2">Size</h2>
-      <p class="text-gray-900">
-        <%= @rack.size %>
-      </p>
-    </div>
+  <!-- Header -->
+  <div class="flex items-start justify-between mb-8">
 
     <div>
-      <h2 class="text-lg font-semibold text-gray-900 mb-4">
+      <h1 class="text-4xl font-semibold tracking-tight text-gray-950">
+        <%= @rack.name %>
+      </h1>
+
+      <p class="mt-2 text-sm text-gray-500">
+        Rack details and assigned assets
+      </p>
+    </div>
+
+
+    <div class="flex items-center gap-3">
+
+      <%= link_to "← Back",
+          server_racks_path,
+          class: "rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition" %>
+
+
+      <%= link_to "Edit",
+          edit_server_rack_path(@rack),
+          class: "rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition" %>
+
+
+      <%= button_to "Delete",
+          server_rack_path(@rack),
+          method: :delete,
+          data: { turbo_confirm: "Are you sure?" },
+          class: "rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 transition cursor-pointer" %>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Rack Information -->
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden mb-8">
+
+
+    <div class="border-b border-gray-100 px-6 py-4">
+
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">
+        Rack Information
+      </h2>
+
+    </div>
+
+
+
+    <div class="divide-y divide-gray-100">
+
+
+      <div class="grid grid-cols-3 px-6 py-4">
+
+        <span class="text-sm text-gray-500">
+          Description
+        </span>
+
+        <span class="col-span-2 text-sm text-gray-900">
+          <%= @rack.description.presence || "No description provided." %>
+        </span>
+
+      </div>
+
+
+
+      <div class="grid grid-cols-3 px-6 py-4">
+
+        <span class="text-sm text-gray-500">
+          Size
+        </span>
+
+        <span class="col-span-2">
+
+          <span class="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">
+            <%= @rack.size %>
+          </span>
+
+        </span>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+
+
+  <!-- Assets -->
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+
+
+    <div class="border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">
         Assets in this rack
       </h2>
 
-      <div class="overflow-hidden rounded-lg border border-gray-200">
-        <div class="grid grid-cols-5 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 border-b">
-          <div>ID</div>
-          <div class="col-span-2">Name</div>
-          <div class="col-span-2">Position</div>
-        </div>
 
-        <div class="divide-y divide-gray-100">
-          <% @rack.assets.each do |asset| %>
-            <div class="grid grid-cols-5 items-center px-4 py-3">
-              <div class="text-gray-600"><%= asset.id %></div>
-              <div class="col-span-2 font-medium text-gray-900">
-                <%= asset.name %>
-              </div>
-              <div class="col-span-2 font-medium text-gray-900">
-                <%= asset.position%>
-              </div>
-            </div>
-          <% end %>
+      <span class="text-xs text-gray-400">
+        <%= @rack.assets.count %> assets
+      </span>
 
-          <% if @rack.assets.empty? %>
-            <div class="px-4 py-8 text-center text-gray-500">
-              No assets in this rack.
-            </div>
-          <% end %>
-        </div>
-      </div>
     </div>
+
+
+
+    <div>
+
+
+      <div class="grid grid-cols-5 bg-gray-50/80 px-5 py-3 text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200">
+
+        <div>ID</div>
+        <div class="col-span-2">Name</div>
+        <div class="col-span-2">Position</div>
+
+      </div>
+
+
+
+      <div class="divide-y divide-gray-100">
+
+
+        <% @rack.assets.each do |asset| %>
+
+          <%= link_to item_path(asset),
+              class: "grid grid-cols-5 items-center px-5 py-4 transition hover:bg-gray-50 group" do %>
+
+
+            <div class="font-mono text-xs text-gray-400">
+              #<%= asset.id %>
+            </div>
+
+
+            <div class="col-span-2">
+
+              <p class="font-medium text-gray-900">
+                <%= asset.name %>
+              </p>
+
+              <p class="mt-0.5 text-xs text-gray-400">
+                Asset
+              </p>
+
+            </div>
+
+
+            <div class="col-span-2 text-sm text-gray-700">
+              U<%= asset.position %>
+            </div>
+
+
+          <% end %>
+
+
+        <% end %>
+
+
+
+        <% if @rack.assets.empty? %>
+
+          <div class="px-6 py-10 text-center text-sm text-gray-400">
+            No assets assigned to this rack.
+          </div>
+
+        <% end %>
+
+
+      </div>
+
+    </div>
+
+
   </div>
+
+
 </div>

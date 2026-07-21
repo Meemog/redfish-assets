@@ -1,53 +1,117 @@
-<div class="max-w-4xl mx-auto p-6">
-  <div class="bg-white rounded-lg border border-gray-200 shadow-sm p-6">
-    <h1 class="text-3xl font-bold mb-6">Add Asset</h1>
+<div class="max-w-4xl mx-auto px-6 py-10">
 
-    <%= form_tag items_path, method: :post, multipart: true, class: "space-y-4" do %>
+  <div class="mb-8">
+    <h1 class="text-4xl font-semibold tracking-tight text-gray-950">
+      Add Asset
+    </h1>
+    <p class="mt-2 text-sm text-gray-500">
+      Register a new piece of hardware in your inventory
+    </p>
+  </div>
+
+
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+
+    <%= form_tag items_path,
+        method: :post,
+        multipart: true,
+        class: "divide-y divide-gray-100" do %>
+
+
+      <div class="p-6 space-y-6">
+
         <div>
-          <%= label_tag :name, "Name", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= label_tag :name, "Asset Name",
+              class: "block text-sm font-medium text-gray-900 mb-2" %>
+
           <%= text_field_tag :name, nil,
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+              placeholder: "e.g. web-server-01",
+              class: "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:ring-0" %>
         </div>
 
+
         <div>
-          <%= label_tag :server_rack, "Rack", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= label_tag :server_rack, "Rack",
+              class: "block text-sm font-medium text-gray-900 mb-2" %>
+
           <%= select_tag :server_rack,
               options_from_collection_for_select(@racks, "id", "name"),
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+              class: "w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-gray-900 focus:border-gray-900 focus:ring-0" %>
         </div>
 
-        <div>
-          <%= label_tag :position, "Position", class: "block text-sm font-medium text-gray-700 mb-1" %>
-          <%= text_field_tag :position, nil,
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+
+        <div class="grid grid-cols-2 gap-5">
+
+          <div>
+            <%= label_tag :position, "Position",
+                class: "block text-sm font-medium text-gray-900 mb-2" %>
+
+            <%= text_field_tag :position, nil,
+                placeholder: "U position",
+                class: "w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm focus:border-gray-900 focus:ring-0" %>
+          </div>
+
+
+          <div>
+            <%= label_tag :slot, "Slot",
+                class: "block text-sm font-medium text-gray-900 mb-2" %>
+
+            <%= text_field_tag :slot, nil,
+                placeholder: "Slot number",
+                class: "w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm focus:border-gray-900 focus:ring-0" %>
+          </div>
+
         </div>
 
-        <div>
-          <%= label_tag :slot, "Slot", class: "block text-sm font-medium text-gray-700 mb-1" %>
-          <%= text_field_tag :slot, nil,
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
-        </div>
 
         <div>
-          <%= label_tag :notes, "Notes", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= label_tag :notes, "Notes",
+              class: "block text-sm font-medium text-gray-900 mb-2" %>
+
           <%= text_field_tag :notes, nil,
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:ring-blue-500" %>
+              placeholder: "Optional notes",
+              class: "w-full rounded-lg border border-gray-200 px-3.5 py-2.5 text-sm focus:border-gray-900 focus:ring-0" %>
         </div>
+
 
         <div>
-          <%= label_tag :file, "Replace JSON", class: "block text-sm font-medium text-gray-700 mb-1" %>
-          <%= file_field_tag :file,
-              class: "block w-full rounded-md border border-gray-300 px-3 py-2 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer" %>
+          <%= label_tag :file, "Replace JSON",
+              class: "block text-sm font-medium text-gray-900 mb-2" %>
+
+          <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-4">
+
+            <%= file_field_tag :file,
+                class: "block w-full text-sm text-gray-600
+                file:mr-4 file:rounded-lg file:border-0
+                file:bg-gray-900 file:px-3 file:py-2
+                file:text-sm file:font-medium file:text-white
+                hover:file:bg-gray-800 cursor-pointer" %>
+
+            <p class="mt-2 text-xs text-gray-400">
+              Upload a JSON file to replace existing asset data
+            </p>
+
+          </div>
         </div>
 
-        <div class="flex items-center gap-4 pt-2">
-          <%= submit_tag "Save Changes",
-              class: "rounded-md bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700 cursor-pointer" %>
+      </div>
 
-          <%= link_to "Cancel",
-              items_path,
-              class: "text-sm text-gray-600 hover:text-gray-900" %>
-        </div>
+
+      <div class="flex items-center justify-between bg-gray-50/70 px-6 py-4">
+
+        <%= link_to "← Cancel",
+            items_path,
+            class: "text-sm text-gray-500 hover:text-gray-900 transition" %>
+
+
+        <%= submit_tag "Save Asset",
+            class: "rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition cursor-pointer" %>
+
+      </div>
+
+
     <% end %>
+
   </div>
+
 </div>

@@ -1,102 +1,186 @@
-<div class="max-w-3xl mx-auto p-6">
-  <h1 class="text-3xl font-bold mb-4"><%= @asset.name %></h1>
+<div class="max-w-5xl mx-auto px-6 py-10">
 
-  <div class="flex gap-4 mb-6">
-    <%= link_to "Back", items_path, class: "text-blue-600 hover:underline" %>
-    <%= link_to "Edit", edit_item_path(@asset), class: "text-blue-600 hover:underline" %>
-    <%= button_to "Delete", item_path(@asset), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "text-red-600 hover:underline" %>
+  <!-- Header -->
+  <div class="flex items-start justify-between mb-8">
+
+    <div>
+      <h1 class="text-4xl font-semibold tracking-tight text-gray-950">
+        <%= @asset.name %>
+      </h1>
+
+      <p class="mt-2 text-sm text-gray-500">
+        Asset details and imported hardware information
+      </p>
+    </div>
+
+
+    <div class="flex items-center gap-3">
+
+      <%= link_to "← Back",
+          items_path,
+          class: "rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 transition" %>
+
+      <%= link_to "Edit",
+          edit_item_path(@asset),
+          class: "rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition" %>
+
+
+      <%= button_to "Delete",
+          item_path(@asset),
+          method: :delete,
+          data: { turbo_confirm: "Are you sure?" },
+          class: "rounded-lg px-4 py-2 text-sm font-medium text-gray-500 hover:text-red-600 hover:bg-red-50 transition cursor-pointer" %>
+
+    </div>
+
   </div>
 
-  <h2 class="text-xl font-bold mb-6">Standard Info:</h2>
-  <table class="w-full text-left mb-6">
-    <tbody class="divide-y divide-gray-200">
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Rack</th>
-        <td class="py-3"><%= @asset.server_rack.name %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Position</th>
-        <td class="py-3"><%= @asset.position %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Slot</th>
-        <td class="py-3"><%= @asset.slot %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Notes</th>
-        <td class="py-3"><%= @asset.notes %></td>
-      </tr>
-    </tbody>
-  </table>
 
+  <!-- Standard Info -->
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden mb-8">
+
+    <div class="border-b border-gray-100 px-6 py-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">
+        Standard Info
+      </h2>
+    </div>
+
+
+    <div class="divide-y divide-gray-100">
+
+      <div class="grid grid-cols-3 px-6 py-4">
+        <span class="text-sm text-gray-500">Rack</span>
+        <span class="col-span-2 text-sm font-medium text-gray-900">
+          <%= @asset.server_rack.name %>
+        </span>
+      </div>
+
+
+      <div class="grid grid-cols-3 px-6 py-4">
+        <span class="text-sm text-gray-500">Position</span>
+        <span class="col-span-2 text-sm text-gray-900">
+          U<%= @asset.position %>
+        </span>
+      </div>
+
+
+      <div class="grid grid-cols-3 px-6 py-4">
+        <span class="text-sm text-gray-500">Slot</span>
+        <span class="col-span-2 text-sm text-gray-900">
+          <%= @asset.slot %>
+        </span>
+      </div>
+
+
+      <div class="grid grid-cols-3 px-6 py-4">
+        <span class="text-sm text-gray-500">Notes</span>
+        <span class="col-span-2 text-sm text-gray-900">
+          <%= @asset.notes.presence || "—" %>
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Import Navigation -->
   <% if !@first || !@last %>
-  <div class="flex justify-between items-center my-8">
-    <% if !@first %>
-      <%= link_to item_import_path(@asset, @index),
-          class: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700" do %>
-        ← Back
-      <% end %>
-    <% else %>
-      <br>
-    <% end %>
 
-    <% if !@last %>
-      <%= link_to item_import_path(@asset, @index + 2),
-          class: "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700" do %>
-        Next →
+    <div class="flex justify-between items-center mb-8">
+
+      <% if !@first %>
+        <%= link_to item_import_path(@asset, @index),
+            class: "rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition" do %>
+          ← Previous
+        <% end %>
+      <% else %>
+        <span></span>
       <% end %>
-    <% end %>
-  </div>
+
+
+      <% if !@last %>
+        <%= link_to item_import_path(@asset, @index + 2),
+            class: "rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition" do %>
+          Next →
+        <% end %>
+      <% end %>
+
+    </div>
+
   <% end %>
 
-  <h2 class="text-xl font-bold mb-6">Additional Info (date imported: <%= @data[:import_time] %>):</h2>
-  <table class="w-full text-left mb-6">
-    <tbody class="divide-y divide-gray-200">
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Model:</th>
-        <td class="py-3"><%= @data[:model] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Id:</th>
-        <td class="py-3"><%= @data[:id] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Description:</th>
-        <td class="py-3"><%= @data[:description] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Manufacturer:</th>
-        <td class="py-3"><%= @data[:manufacturer] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Serial Number:</th>
-        <td class="py-3"><%= @data[:serial_number] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Processor Model:</th>
-        <td class="py-3"><%= @data[:processor_name] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Processor Count:</th>
-        <td class="py-3"><%= @data[:processor_count] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Core Count:</th>
-        <td class="py-3"><%= @data[:cores] %></td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Memory:</th>
-        <td class="py-3"><%= @data[:memory] %>GiB</td>
-      </tr>
-      <tr>
-        <th class="py-3 pr-6 font-medium text-gray-600">Indicator LED:</th>
-        <td class="py-3"><%= @data[:led] %></td>
-      </tr>
-    </tbody>
-  </table>
-  <h2 class="text-xl font-bold mb-6">Raw JSON<h2>
-  <div class="w-full bg-gray-50 max-h-80 overflow-y-auto overflow-x-hidden mb-6">
-    <pre class="text-wrap"><%= @raw %></pre>
+
+
+  <!-- Additional Info -->
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden mb-8">
+
+    <div class="border-b border-gray-100 px-6 py-4 flex justify-between items-center">
+
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">
+        Additional Info
+      </h2>
+
+      <span class="text-xs text-gray-400">
+        Imported <%= @data[:import_time] %>
+      </span>
+
+    </div>
+
+
+    <div class="divide-y divide-gray-100">
+
+      <% {
+        "Model" => @data[:model],
+        "ID" => @data[:id],
+        "Description" => @data[:description],
+        "Manufacturer" => @data[:manufacturer],
+        "Serial Number" => @data[:serial_number],
+        "Processor Model" => @data[:processor_name],
+        "Processor Count" => @data[:processor_count],
+        "Core Count" => @data[:cores],
+        "Memory" => @data[:memory],
+        "Indicator LED" => @data[:led]
+      }.each do |label, value| %>
+
+        <div class="grid grid-cols-3 px-6 py-4">
+
+          <span class="text-sm text-gray-500">
+            <%= label %>
+          </span>
+
+          <span class="col-span-2 text-sm text-gray-900">
+            <%= value.presence || "—" %>
+          </span>
+
+        </div>
+
+      <% end %>
+
+    </div>
+
   </div>
+
+
+
+  <!-- Raw JSON -->
+  <div class="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+
+    <div class="border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-gray-500">
+        Raw JSON
+      </h2>
+
+      <span class="text-xs text-gray-400 font-mono">
+        json
+      </span>
+    </div>
+
+
+    <div class="bg-gray-50 max-h-96 overflow-auto p-6">
+      <pre class="m-0"><code class="language-json"><%= JSON.pretty_generate(JSON.parse(@raw)) rescue @raw %></code></pre>
+    </div>
+
 
 </div>

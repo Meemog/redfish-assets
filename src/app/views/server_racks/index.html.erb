@@ -1,72 +1,141 @@
-<div class="max-w-7xl mx-auto px-6 py-8">
-  <h1 class="text-3xl font-bold text-center text-gray-900 mb-8">
-    Racks
-  </h1>
+<div class="max-w-7xl mx-auto px-6 py-10">
 
-  <div class="rounded-xl border border-gray-200 overflow-hidden bg-white">
+  <div class="flex items-end justify-between mb-8">
 
-    <div class="grid grid-cols-8 bg-gray-50 border-b border-gray-200 px-4 py-3 text-sm font-semibold text-gray-700">
-      <div class="grid grid-cols-2">
-        <span>ID</span>
-        <%= link_to @data["id"][:icon], server_racks_path(sort: "id", order: @data["id"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
-      </div>
+    <div>
+      <h1 class="text-4xl font-semibold tracking-tight text-gray-950">
+        Racks
+      </h1>
 
-      <div class="grid grid-cols-2 col-span-2">
-        <span>Name</span>
-        <%= link_to @data["name"][:icon], server_racks_path(sort: "name", order: @data["name"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
-      </div>
-        <div class="grid grid-cols-2 col-span-2">
-            <span>Date Created</span>
-            <%= link_to @data["created_at"][:icon], server_racks_path(sort: "created_at", order: @data["created_at"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
-        </div>
-        <div class="grid grid-cols-2 col-span-2">
-            <span>Size</span>
-            <%= link_to @data["size"][:icon], server_racks_path(sort: "size", order: @data["size"][:order]), class: "text-center text-blue-600 hover:text-blue-800" %>
-        </div>
+      <p class="mt-2 text-sm text-gray-500">
+        Manage physical server rack locations and capacity
+      </p>
     </div>
 
 
+    <%= link_to "+ New Rack",
+        new_server_rack_path,
+        class: "inline-flex items-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-gray-800 transition" %>
+
+  </div>
+
+
+
+  <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+
+
+    <!-- Header -->
+    <div class="grid grid-cols-8 items-center bg-gray-50/80 px-5 py-3 text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200">
+
+      <div class="col-span-1 flex items-center gap-2">
+        <span>ID</span>
+        <%= link_to @data["id"][:icon],
+            server_racks_path(sort: "id", order: @data["id"][:order]),
+            class: "hover:text-gray-900" %>
+      </div>
+
+
+      <div class="col-span-2 flex items-center gap-2">
+        <span>Name</span>
+        <%= link_to @data["name"][:icon],
+            server_racks_path(sort: "name", order: @data["name"][:order]),
+            class: "hover:text-gray-900" %>
+      </div>
+
+
+      <div class="col-span-2 flex items-center gap-2">
+        <span>Created</span>
+        <%= link_to @data["created_at"][:icon],
+            server_racks_path(sort: "created_at", order: @data["created_at"][:order]),
+            class: "hover:text-gray-900" %>
+      </div>
+
+
+      <div class="col-span-2 flex items-center gap-2">
+        <span>Size</span>
+        <%= link_to @data["size"][:icon],
+            server_racks_path(sort: "size", order: @data["size"][:order]),
+            class: "hover:text-gray-900" %>
+      </div>
+
+    </div>
+
+
+
+    <!-- Rows -->
     <div class="divide-y divide-gray-100">
+
       <% @racks.each do |rack| %>
-        <div class="grid grid-cols-8 items-center px-4 py-3 hover:bg-blue-50">
+
+        <div class="group grid grid-cols-8 items-center px-5 py-4 transition hover:bg-gray-50">
+
 
           <%= link_to server_rack_path(rack),
-              class: "col-span-7 grid grid-cols-7 items-center gap-2" do %>
+              class: "col-span-7 grid grid-cols-7 items-center" do %>
 
-            <p class="font-mono text-gray-600">
-              <%= rack.id %>
-            </p>
 
-            <p class="col-span-2 font-medium text-gray-900">
-              <%= rack.name %>
-            </p>
+            <div class="font-mono text-xs text-gray-400">
+              #<%= rack.id %>
+            </div>
 
-            <p class="col-span-2 text-gray-500 text-sm">
+
+            <div class="col-span-2">
+
+              <p class="font-medium text-gray-900">
+                <%= rack.name %>
+              </p>
+
+              <p class="mt-0.5 text-xs text-gray-400">
+                Rack
+              </p>
+
+            </div>
+
+
+            <div class="col-span-2 text-sm text-gray-500">
               <%= rack.created_at.strftime("%d %b %Y") %>
-            </p>
+            </div>
 
-            <p class="col-span-2 text-gray-500 text-sm">
-              <%= rack.size %>
-            </p>
+
+            <div class="col-span-2">
+
+              <span class="inline-flex rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-700">
+                <%= rack.size %>
+              </span>
+
+            </div>
+
 
           <% end %>
+
+
 
           <%= button_to "Delete",
               server_rack_path(rack),
               method: :delete,
               data: { turbo_confirm: "Are you sure?" },
-              class: "rounded-md border border-red-200 px-3 py-1 text-sm text-red-600 hover:bg-red-50 hover:border-red-400 cursor-pointer" %>
+              class: "justify-self-end rounded-lg px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-red-600 hover:bg-red-50 transition cursor-pointer" %>
+
+
         </div>
+
+
       <% end %>
+
     </div>
+
+
   </div>
 
-  <div class="mt-6 flex justify-between">
-    <%= link_to "+ New Rack",
-        new_server_rack_path,
-        class: "rounded-md border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-600 hover:text-white" %>
-    <%= link_to "Home",
+
+
+  <div class="mt-8">
+
+    <%= link_to "← Home",
         root_path,
-        class: "rounded-md border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-600 hover:text-white" %>
+        class: "text-sm text-gray-500 hover:text-gray-900 transition" %>
+
   </div>
+
+
 </div>
