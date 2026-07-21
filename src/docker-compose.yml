@@ -1,0 +1,6 @@
+services:
+  server:
+    image: ruby:latest
+    container_name: server
+    ports:
+      - 80:3000
